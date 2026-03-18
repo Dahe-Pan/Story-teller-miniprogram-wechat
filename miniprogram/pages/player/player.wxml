@@ -1,0 +1,98 @@
+<!-- pages/player/player.wxml - 故事播放页 -->
+<view class="page-container">
+
+  <!-- ── 顶部封面区 ─────────────────────────────────────────── -->
+  <view class="cover-section">
+    <view class="cover-art">
+      <text class="cover-emoji">{{record.animalEmoji || '🌙'}}</text>
+    </view>
+    <view class="story-meta">
+      <view class="story-title">{{record.childName}}的睡前故事</view>
+      <view class="story-tag">
+        <view class="badge badge-purple">{{record.animal}}</view>
+        <view class="badge badge-pink">{{record.style}}</view>
+      </view>
+      <view class="story-date">{{record.dateStr}}</view>
+    </view>
+  </view>
+
+  <!-- ── 音频播放器 ─────────────────────────────────────────── -->
+  <view class="card player-card">
+
+    <!-- 进度条 -->
+    <view class="progress-section">
+      <slider
+        class="progress-slider"
+        min="0"
+        max="{{player.duration}}"
+        value="{{player.currentTime}}"
+        block-size="28"
+        activeColor="#6C5CE7"
+        backgroundColor="#DFE6E9"
+        block-color="#6C5CE7"
+        bindchange="onSliderChange"
+        bindchanging="onSliderChanging"
+      />
+      <view class="time-row">
+        <text class="time-text">{{player.currentTimeStr}}</text>
+        <text class="time-text">{{player.durationStr}}</text>
+      </view>
+    </view>
+
+    <!-- 控制按钮 -->
+    <view class="controls-row">
+      <view class="ctrl-btn" bindtap="onRewind">
+        <text class="ctrl-icon">⏪</text>
+        <text class="ctrl-label">-15s</text>
+      </view>
+
+      <view class="play-btn {{player.isPlaying ? 'play-btn--pause' : ''}}" bindtap="onTogglePlay">
+        <text class="play-icon">{{player.isPlaying ? '⏸' : '▶'}}</text>
+      </view>
+
+      <view class="ctrl-btn" bindtap="onForward">
+        <text class="ctrl-icon">⏩</text>
+        <text class="ctrl-label">+15s</text>
+      </view>
+    </view>
+
+    <!-- 播放速度 -->
+    <view class="speed-row">
+      <view
+        wx:for="{{speedOptions}}"
+        wx:key="*this"
+        class="speed-btn {{player.rate === item ? 'speed-btn--active' : ''}}"
+        bindtap="onChangeSpeed"
+        data-rate="{{item}}"
+      >{{item}}x</view>
+    </view>
+
+  </view>
+
+  <!-- ── 故事正文 ───────────────────────────────────────────── -->
+  <view class="card story-card">
+    <view class="section-title">
+      <text>📖 故事正文</text>
+      <view class="font-size-row">
+        <text class="font-btn" bindtap="decreaseFontSize">A-</text>
+        <text class="font-btn" bindtap="increaseFontSize">A+</text>
+      </view>
+    </view>
+    <text class="story-text" style="font-size: {{fontSize}}rpx;" selectable>{{record.story}}</text>
+  </view>
+
+  <!-- ── 操作按钮 ───────────────────────────────────────────── -->
+  <view class="action-row">
+    <button class="btn-secondary action-btn" bindtap="onShare">
+      <text>📤 分享给朋友</text>
+    </button>
+    <button class="btn-secondary action-btn" bindtap="onDownload">
+      <text>⬇️ 保存音频</text>
+    </button>
+  </view>
+
+  <button class="btn-primary" style="margin-top: 24rpx;" bindtap="goBack">
+    ✨ 再生成一个故事
+  </button>
+
+</view>

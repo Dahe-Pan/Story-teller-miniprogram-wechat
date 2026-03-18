@@ -1,0 +1,62 @@
+<!-- pages/history/history.wxml - 历史故事列表页 -->
+<view class="page-container">
+
+  <!-- ── 页面标题 ──────────────────────────────────────────── -->
+  <view class="page-header">
+    <view class="header-title">📚 我的故事</view>
+    <view class="header-sub">共 {{total}} 个专属故事</view>
+  </view>
+
+  <!-- ── 加载中 ────────────────────────────────────────────── -->
+  <view class="loading-wrap" wx:if="{{isLoading}}">
+    <view class="loading-text">加载中...</view>
+  </view>
+
+  <!-- ── 空状态 ────────────────────────────────────────────── -->
+  <view class="empty-state" wx:elif="{{!isLoading && list.length === 0}}">
+    <text class="empty-emoji">🌙</text>
+    <text class="empty-title">还没有故事</text>
+    <text class="empty-sub">去首页生成第一个专属故事吧</text>
+    <button class="btn-primary empty-btn" bindtap="goCreate">去生成故事</button>
+  </view>
+
+  <!-- ── 故事列表 ──────────────────────────────────────────── -->
+  <view wx:else>
+    <view
+      class="story-item card"
+      wx:for="{{list}}"
+      wx:key="_id"
+      bindtap="onItemTap"
+      data-id="{{item._id}}"
+    >
+      <!-- 封面图标 -->
+      <view class="item-cover">
+        <text class="item-emoji">{{item.animalEmoji}}</text>
+      </view>
+
+      <!-- 信息区 -->
+      <view class="item-info">
+        <view class="item-name">{{item.childName}}的故事</view>
+        <view class="item-meta">
+          <view class="badge badge-purple item-badge">{{item.animal}}</view>
+          <view class="badge badge-pink item-badge">{{item.style}}</view>
+        </view>
+        <view class="item-behavior">主题：{{item.behavior}}</view>
+        <view class="item-date">{{item.dateStr}}</view>
+      </view>
+
+      <!-- 右侧播放图标 -->
+      <view class="item-play">▶</view>
+    </view>
+
+    <!-- 加载更多 -->
+    <view class="load-more" wx:if="{{hasMore}}" bindtap="loadMore">
+      <text wx:if="{{!isLoadingMore}}">加载更多</text>
+      <text wx:else>加载中...</text>
+    </view>
+    <view class="no-more" wx:else>
+      <text>已显示全部故事 ✨</text>
+    </view>
+  </view>
+
+</view>

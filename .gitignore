@@ -1,0 +1,36 @@
+# 保护 API 密钥和私有配置
+project.private.config.json
+.env
+.env.*
+*.local
+secrets/
+credentials/
+
+# 云函数本地配置/密钥文件
+cloudfunctions/**/.env
+cloudfunctions/**/.env.*
+cloudfunctions/**/*.pem
+cloudfunctions/**/*.key
+cloudfunctions/**/*.p12
+cloudfunctions/**/*.pfx
+cloudfunctions/**/*.crt
+cloudfunctions/**/*.cer
+
+# 依赖目录
+node_modules/
+cloudfunctions/*/node_modules/
+
+# 构建产物
+miniprogram_npm/
+
+# 编辑器
+.DS_Store
+.idea/
+.vscode/
+
+# 日志
+*.log
+npm-debug.log*
+
+# 本地备份目录（防误提交）
+*-backup-*/

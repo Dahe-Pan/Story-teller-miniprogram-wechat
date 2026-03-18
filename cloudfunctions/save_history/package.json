@@ -1,0 +1,10 @@
+{
+  "name": "save_history",
+  "version": "1.0.0",
+  "description": "保存故事记录到 CloudBase 数据库",
+  "main": "index.js",
+  "engines": { "node": ">=16" },
+  "dependencies": {
+    "wx-server-sdk": "^2.6.3"
+  }
+}

@@ -1,0 +1,89 @@
+/* pages/history/history.wxss */
+
+.page-header {
+  padding: 40rpx 0 24rpx;
+  text-align: center;
+}
+.header-title { font-size: 44rpx; font-weight: 700; color: var(--color-primary); }
+.header-sub   { font-size: 26rpx; color: var(--color-text-hint); margin-top: 8rpx; }
+
+/* 空状态 */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 120rpx;
+  gap: 16rpx;
+}
+.empty-emoji { font-size: 100rpx; }
+.empty-title { font-size: 36rpx; font-weight: 600; color: var(--color-text-primary); }
+.empty-sub   { font-size: 28rpx; color: var(--color-text-secondary); }
+.empty-btn   { margin-top: 24rpx; width: 320rpx; }
+
+/* 故事列表 */
+.story-item {
+  display: flex;
+  align-items: center;
+  gap: 28rpx;
+  padding: 28rpx 32rpx;
+  cursor: pointer;
+}
+
+.item-cover {
+  width: 100rpx;
+  height: 100rpx;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #EDE7F6, #FCE4EC);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.item-emoji { font-size: 52rpx; }
+
+.item-info { flex: 1; min-width: 0; }
+.item-name {
+  font-size: 30rpx;
+  font-weight: 700;
+  color: var(--color-text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.item-meta { display: flex; gap: 10rpx; margin: 8rpx 0; }
+.item-badge { font-size: 20rpx; }
+.item-behavior {
+  font-size: 24rpx;
+  color: var(--color-text-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.item-date {
+  font-size: 22rpx;
+  color: var(--color-text-hint);
+  margin-top: 6rpx;
+}
+
+.item-play {
+  font-size: 36rpx;
+  color: var(--color-primary-light);
+  flex-shrink: 0;
+}
+
+/* 加载更多 */
+.load-more, .no-more {
+  text-align: center;
+  padding: 32rpx 0;
+  font-size: 26rpx;
+  color: var(--color-text-secondary);
+}
+.load-more { color: var(--color-primary); }
+
+/* loading */
+.loading-wrap {
+  display: flex;
+  justify-content: center;
+  padding-top: 80rpx;
+}
+.loading-text { font-size: 28rpx; color: var(--color-text-hint); }

@@ -1,0 +1,10 @@
+{
+  "name": "generate_story",
+  "version": "1.0.0",
+  "description": "调用 DeepSeek API 生成儿童睡前故事文本",
+  "main": "index.js",
+  "engines": { "node": ">=16" },
+  "dependencies": {
+    "wx-server-sdk": "^2.6.3"
+  }
+}

@@ -1,0 +1,172 @@
+/* pages/player/player.wxss */
+
+/* ── 封面区 ──────────────────────────────────────────────── */
+.cover-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 48rpx 32rpx 32rpx;
+}
+
+.cover-art {
+  width: 240rpx;
+  height: 240rpx;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #EDE7F6, #FCE4EC);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 16rpx 48rpx rgba(108, 92, 231, 0.25);
+  animation: pulse 2.5s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%,100% { transform: scale(1);   box-shadow: 0 16rpx 48rpx rgba(108,92,231,0.25); }
+  50%     { transform: scale(1.04); box-shadow: 0 20rpx 56rpx rgba(108,92,231,0.38); }
+}
+
+.cover-emoji { font-size: 100rpx; }
+
+.story-meta {
+  text-align: center;
+  margin-top: 28rpx;
+}
+
+.story-title {
+  font-size: 40rpx;
+  font-weight: 700;
+  color: var(--color-text-primary);
+}
+
+.story-tag {
+  display: flex;
+  gap: 12rpx;
+  justify-content: center;
+  margin-top: 14rpx;
+}
+
+.story-date {
+  font-size: 24rpx;
+  color: var(--color-text-hint);
+  margin-top: 10rpx;
+}
+
+/* ── 播放器卡片 ───────────────────────────────────────────── */
+.player-card { padding: 32rpx 40rpx; }
+
+.progress-section { margin-bottom: 16rpx; }
+
+.progress-slider { width: 100%; margin: 0; }
+
+.time-row {
+  display: flex;
+  justify-content: space-between;
+  margin-top: -8rpx;
+}
+
+.time-text {
+  font-size: 24rpx;
+  color: var(--color-text-hint);
+}
+
+/* 控制按钮行 */
+.controls-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 40rpx;
+  margin: 28rpx 0 20rpx;
+}
+
+.ctrl-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4rpx;
+}
+.ctrl-icon { font-size: 44rpx; }
+.ctrl-label { font-size: 20rpx; color: var(--color-text-secondary); }
+
+.play-btn {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #6C5CE7, #a29bfe);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8rpx 32rpx rgba(108, 92, 231, 0.45);
+  transition: transform 0.15s;
+}
+
+.play-btn:active { transform: scale(0.93); }
+
+.play-btn--pause {
+  background: linear-gradient(135deg, #FD79A8, #e84393);
+}
+
+.play-icon {
+  font-size: 48rpx;
+  color: #FFFFFF;
+  margin-left: 4rpx; /* 视觉居中补偿 */
+}
+
+/* 速度选择 */
+.speed-row {
+  display: flex;
+  justify-content: center;
+  gap: 20rpx;
+}
+
+.speed-btn {
+  padding: 8rpx 24rpx;
+  border-radius: 20rpx;
+  background: var(--color-bg);
+  border: 2rpx solid var(--color-border);
+  font-size: 24rpx;
+  color: var(--color-text-secondary);
+}
+
+.speed-btn--active {
+  background: #EDE7F6;
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+  font-weight: 700;
+}
+
+/* ── 故事正文 ─────────────────────────────────────────────── */
+.story-card { padding: 32rpx 36rpx; }
+
+.section-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24rpx;
+}
+
+.font-size-row { display: flex; gap: 20rpx; }
+
+.font-btn {
+  font-size: 26rpx;
+  color: var(--color-primary);
+  font-weight: 600;
+  padding: 4rpx 12rpx;
+  border: 1rpx solid var(--color-primary-light);
+  border-radius: 8rpx;
+}
+
+.story-text {
+  font-size: 32rpx;
+  line-height: 1.9;
+  color: var(--color-text-primary);
+  display: block;
+}
+
+/* ── 操作按钮 ─────────────────────────────────────────────── */
+.action-row {
+  display: flex;
+  gap: 24rpx;
+  margin-top: 8rpx;
+}
+
+.action-btn { flex: 1; font-size: 26rpx; }

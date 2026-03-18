@@ -1,0 +1,163 @@
+/* app.wxss - 全局样式 */
+
+/* ─── CSS 变量 ──────────────────────────────────────────────── */
+page {
+  --color-primary: #6C5CE7;
+  --color-primary-light: #A29BFE;
+  --color-secondary: #FD79A8;
+  --color-accent: #FDCB6E;
+  --color-bg: #F8F4FF;
+  --color-bg-card: #FFFFFF;
+  --color-text-primary: #2D3436;
+  --color-text-secondary: #636E72;
+  --color-text-hint: #B2BEC3;
+  --color-border: #DFE6E9;
+  --color-success: #00B894;
+  --color-danger: #E17055;
+  --radius-sm: 12rpx;
+  --radius-md: 20rpx;
+  --radius-lg: 32rpx;
+  --radius-xl: 48rpx;
+  --shadow-card: 0 8rpx 32rpx rgba(108, 92, 231, 0.12);
+  --shadow-btn: 0 8rpx 24rpx rgba(108, 92, 231, 0.35);
+  font-family: -apple-system, 'PingFang SC', 'Helvetica Neue', sans-serif;
+  background-color: var(--color-bg);
+  color: var(--color-text-primary);
+  font-size: 28rpx;
+  line-height: 1.6;
+}
+
+/* ─── 通用容器 ──────────────────────────────────────────────── */
+.page-container {
+  min-height: 100vh;
+  background-color: var(--color-bg);
+  padding: 0 32rpx 120rpx;
+  box-sizing: border-box;
+}
+
+/* ─── 卡片 ──────────────────────────────────────────────────── */
+.card {
+  background: var(--color-bg-card);
+  border-radius: var(--radius-lg);
+  padding: 40rpx;
+  margin-bottom: 28rpx;
+  box-shadow: var(--shadow-card);
+}
+
+/* ─── 主按钮 ────────────────────────────────────────────────── */
+.btn-primary {
+  width: 100%;
+  height: 96rpx;
+  background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+  border-radius: 48rpx;
+  color: #FFFFFF;
+  font-size: 32rpx;
+  font-weight: 600;
+  letter-spacing: 4rpx;
+  border: none;
+  box-shadow: var(--shadow-btn);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.2s;
+}
+
+.btn-primary:active {
+  opacity: 0.85;
+}
+
+.btn-primary[disabled] {
+  background: #B2BEC3;
+  box-shadow: none;
+}
+
+/* ─── 次级按钮 ──────────────────────────────────────────────── */
+.btn-secondary {
+  width: 100%;
+  height: 88rpx;
+  background: transparent;
+  border: 2rpx solid var(--color-primary);
+  border-radius: 44rpx;
+  color: var(--color-primary);
+  font-size: 30rpx;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ─── 标签标题 ──────────────────────────────────────────────── */
+.section-title {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: var(--color-text-primary);
+  margin-bottom: 16rpx;
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+}
+
+/* ─── 输入框 ────────────────────────────────────────────────── */
+.input-field {
+  width: 100%;
+  height: 88rpx;
+  background: var(--color-bg);
+  border-radius: var(--radius-md);
+  border: 2rpx solid var(--color-border);
+  padding: 0 28rpx;
+  font-size: 28rpx;
+  color: var(--color-text-primary);
+  box-sizing: border-box;
+  transition: border-color 0.2s;
+}
+
+.input-field:focus {
+  border-color: var(--color-primary-light);
+}
+
+/* ─── 文本域 ────────────────────────────────────────────────── */
+.textarea-field {
+  width: 100%;
+  min-height: 160rpx;
+  background: var(--color-bg);
+  border-radius: var(--radius-md);
+  border: 2rpx solid var(--color-border);
+  padding: 24rpx 28rpx;
+  font-size: 28rpx;
+  color: var(--color-text-primary);
+  box-sizing: border-box;
+}
+
+/* ─── Loading 遮罩 ──────────────────────────────────────────── */
+.loading-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(248, 244, 255, 0.92);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 999;
+}
+
+.loading-text {
+  font-size: 28rpx;
+  color: var(--color-primary);
+  margin-top: 24rpx;
+  font-weight: 500;
+}
+
+/* ─── 徽章/标签 ─────────────────────────────────────────────── */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4rpx 16rpx;
+  border-radius: 20rpx;
+  font-size: 22rpx;
+  font-weight: 600;
+}
+
+.badge-purple { background: #EDE7F6; color: var(--color-primary); }
+.badge-pink   { background: #FCE4EC; color: var(--color-secondary); }
+.badge-gold   { background: #FFF8E1; color: #F57C00; }
+.badge-green  { background: #E8F5E9; color: var(--color-success); }

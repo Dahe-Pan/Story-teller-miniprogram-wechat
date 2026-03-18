@@ -1,0 +1,101 @@
+<!-- pages/subscribe/subscribe.wxml - 会员订阅/购买页 -->
+<view class="page-container">
+
+  <!-- ── 顶部头像/状态 ─────────────────────────────────────── -->
+  <view class="profile-section card">
+    <view class="avatar-wrap">
+      <image class="avatar" src="{{userInfo.avatarUrl || '/assets/default-avatar.png'}}" />
+      <view class="avatar-badge" wx:if="{{status.isSubscribed}}">👑</view>
+    </view>
+    <view class="profile-name">{{userInfo.nickName || '小故事迷'}}</view>
+    <view wx:if="{{status.isSubscribed}}" class="vip-status">
+      <view class="badge badge-gold">👑 会员有效期至 {{status.expireStr}}</view>
+    </view>
+    <view wx:else class="normal-status">
+      <view class="badge badge-purple">剩余生成次数：{{status.remainingQuota}} 次</view>
+    </view>
+  </view>
+
+  <!-- ── 套餐选择 ──────────────────────────────────────────── -->
+  <view class="section-title" style="padding: 0 8rpx 16rpx;">
+    <text>🎁 选择套餐</text>
+  </view>
+
+  <!-- 单次购买 -->
+  <view
+    class="plan-card card {{selectedPlan === 'single' ? 'plan-card--active' : ''}}"
+    bindtap="selectPlan"
+    data-plan="single"
+  >
+    <view class="plan-left">
+      <view class="plan-name">单次体验</view>
+      <view class="plan-desc">购买后可生成 1 个故事</view>
+      <view class="plan-feature">• 含 AI 配音 · 永久保存</view>
+    </view>
+    <view class="plan-right">
+      <view class="plan-price">¥5</view>
+      <view class="plan-unit">/ 次</view>
+    </view>
+    <view class="plan-check" wx:if="{{selectedPlan === 'single'}}">✓</view>
+  </view>
+
+  <!-- 月度会员 -->
+  <view
+    class="plan-card card plan-card--vip {{selectedPlan === 'monthly' ? 'plan-card--active' : ''}}"
+    bindtap="selectPlan"
+    data-plan="monthly"
+  >
+    <view class="plan-badge-top">推荐</view>
+    <view class="plan-left">
+      <view class="plan-name">👑 月度会员</view>
+      <view class="plan-desc">每月无限生成故事</view>
+      <view class="plan-feature">• 无限生成 · AI 配音 · 优先服务</view>
+      <view class="plan-feature">• 相当于 ¥1.3/个故事（平均30个/月）</view>
+    </view>
+    <view class="plan-right">
+      <view class="plan-price">¥20</view>
+      <view class="plan-unit">/ 月</view>
+      <view class="plan-original">原价 ¥69</view>
+    </view>
+    <view class="plan-check" wx:if="{{selectedPlan === 'monthly'}}">✓</view>
+  </view>
+
+  <!-- 年度会员 -->
+  <view
+    class="plan-card card plan-card--year {{selectedPlan === 'yearly' ? 'plan-card--active' : ''}}"
+    bindtap="selectPlan"
+    data-plan="yearly"
+  >
+    <view class="plan-badge-top plan-badge-gold">最划算</view>
+    <view class="plan-left">
+      <view class="plan-name">🌟 年度会员</view>
+      <view class="plan-desc">365天无限生成故事</view>
+      <view class="plan-feature">• 全功能 · 解锁专属故事模板</view>
+    </view>
+    <view class="plan-right">
+      <view class="plan-price">¥168</view>
+      <view class="plan-unit">/ 年</view>
+      <view class="plan-original">约 ¥14/月</view>
+    </view>
+    <view class="plan-check" wx:if="{{selectedPlan === 'yearly'}}">✓</view>
+  </view>
+
+  <!-- ── 支付按钮 ──────────────────────────────────────────── -->
+  <button
+    class="btn-primary pay-btn"
+    bindtap="onPay"
+    disabled="{{isPaying}}"
+    loading="{{isPaying}}"
+  >
+    <text wx:if="{{!isPaying}}">微信支付 ¥{{planPriceMap[selectedPlan]}}</text>
+    <text wx:else>支付中...</text>
+  </button>
+
+  <!-- ── 说明文字 ──────────────────────────────────────────── -->
+  <view class="notes">
+    <text>• 支付后立即生效，无自动续费</text>
+    <text>• 如有问题请联系客服</text>
+    <text class="note-contact" bindtap="contactService">💬 联系客服</text>
+  </view>
+
+</view>
